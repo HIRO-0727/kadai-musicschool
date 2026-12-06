@@ -1,70 +1,11 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>きたむらミュージックスクール</title>
-    <link rel="icon" href="./img/01_top/logo_pc.svg" type="image/svg+xml">
-    <meta name="description" content="きたむらミュージックスクールの公式サイトです。">
-    <meta name="robots" content="noindex">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
-
-    <link rel="stylesheet" href="./css/style.css">
-
-    <!-- Google FontsからNoto Sans JPを読み込む -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
-</head>
-<body>
-    <div id="container" class="l-container--sticky-actions">
-        <header class="l-header p-header">
-            <div class="l-inner p-header__inner">
-                <h1 class="p-header__logo">
-                    <a href="./index.html" class="p-header__logo-link">
-                        <span class="p-header__logo-image">
-                            <img src="./img/01_top/logo_pc.svg" alt="ロゴ" aria-hidden="true">
-                        </span>
-                        <span class="p-header__logo-name">
-                            <span class="p-header__logo-upper">
-                                きたむら
-                            </span>
-                            <span class="p-header__logo-lower">
-                                ミュージックスクール
-                            </span>
-                        </span>
-                    </a>
-                </h1>
-                <button type="button" class="p-header__hamburger sp" aria-label="メニュー" aria-expanded="false">
-                    <span aria-hidden="true"></span>
-                    <span aria-hidden="true"></span>
-                    <span aria-hidden="true"></span>
-                </button>
-                <nav class="l-header__nav p-header__nav">
-                    <ul>
-                        <li class="p-header__nav-item">
-                            <a href="./plan.html">料金</a>
-                        </li>
-                        <li class="p-header__nav-item">
-                            <a href="./blog_list.html">ブログ</a>
-                        </li>
-                        <li class="p-header__nav-item">
-                            <a href="./result_list.html">卒業実績</a>
-                        </li>
-                        <li class="p-header__nav-item p-header__nav-item--contact">
-                            <a href="./contact.html">お問い合わせ</a>
-                        </li>
-                    </ul>
-                </nav>
-            </div>
-        </header>
+<?php get_header(); ?>
         <main class="l-main p-top">
             <!-- FVセクション -->
             <div class="p-top-fv">
                 <div class="p-top-fv__image">
                     <picture>
-                        <source media="(min-width: 768px)" srcset="./img/01_top/fv_pc.jpg">
-                        <img src="./img/01_top/fv_sp.jpg" alt="音楽で生きるを叶える">
+                        <source media="(min-width: 768px)" srcset="<?php echo get_template_directory_uri(); ?>/img/01_top/fv_pc.jpg">
+                        <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/fv_sp.jpg" alt="音楽で生きるを叶える">
                     </picture>
                 </div>
                 <div class="p-top-fv__contents">
@@ -84,13 +25,13 @@
                         </div>
                         <div class="p-top-vision__image">
                             <picture>
-                                <source media="(min-width: 768px)" srcset="./img/01_top/vision01_pc.svg">
-                                <img src="./img/01_top/vision01_sp.svg" alt="永遠も瞬間もあなたと共に">
+                                <source media="(min-width: 768px)" srcset="<?php echo get_template_directory_uri(); ?>/img/01_top/vision01_pc.svg">
+                                <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/vision01_sp.svg" alt="永遠も瞬間もあなたと共に">
                             </picture>
                         </div>
                         <div class="p-top-vision__goal">
                             <div class="p-top-vision__arrow">
-                                <img src="./img/01_top/vision02_pc.svg" alt="arrow">
+                                <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/vision02_pc.svg" alt="arrow">
                             </div>
                             <div class="p-top-vision__list">
                                 <dl class="p-top-vision__item">
@@ -140,8 +81,8 @@
                         <div class="p-top-reason__item">
                             <div class="p-top-reason__image">
                                 <picture>
-                                    <source media="(min-width: 768px)" srcset="./img/01_top/reason01_pc.jpg">
-                                    <img src="./img/01_top/reason01_sp.jpg" alt="技術面はプロによるマンツーマン授業！">
+                                    <source media="(min-width: 768px)" srcset="<?php echo get_template_directory_uri(); ?>/img/01_top/reason01_pc.jpg">
+                                    <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/reason01_sp.jpg" alt="技術面はプロによるマンツーマン授業！">
                                 </picture>
                             </div>
                             <div class="p-top-reason__textarea">
@@ -160,8 +101,8 @@
                         <div class="p-top-reason__item">
                             <div class="p-top-reason__image">
                                 <picture>
-                                    <source media="(min-width: 768px)" srcset="./img/01_top/reason02_pc.jpg">
-                                    <img src="./img/01_top/reason02_sp.jpg" alt="技術面はプロによるマンツーマン授業！">
+                                    <source media="(min-width: 768px)" srcset="<?php echo get_template_directory_uri(); ?>/img/01_top/reason02_pc.jpg">
+                                    <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/reason02_sp.jpg" alt="技術面はプロによるマンツーマン授業！">
                                 </picture>
                             </div>
                             <div class="p-top-reason__textarea">
@@ -180,8 +121,8 @@
                         <div class="p-top-reason__item">
                             <div class="p-top-reason__image">
                                 <picture>
-                                    <source media="(min-width: 768px)" srcset="./img/01_top/reason03_pc.jpg">
-                                    <img src="./img/01_top/reason03_sp.jpg" alt="24時間365日使える練習ROOMを完備！">
+                                    <source media="(min-width: 768px)" srcset="<?php echo get_template_directory_uri(); ?>/img/01_top/reason03_pc.jpg">
+                                    <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/reason03_sp.jpg" alt="24時間365日使える練習ROOMを完備！">
                                 </picture>
                             </div>
                             <div class="p-top-reason__textarea">
@@ -215,8 +156,8 @@
                                 <a href="./result_details.html" class="p-top-voice__slide swiper-slide">
                                     <div class="p-top-voice__slide-image">
                                         <picture>
-                                            <source media="(min-width: 768px)" srcset="./img/01_top/voice01_pc.jpg">
-                                            <img src="./img/01_top/voice01_sp.jpg" alt="丸山さん">
+                                            <source media="(min-width: 768px)" srcset="<?php echo get_template_directory_uri(); ?>/img/01_top/voice01_pc.jpg">
+                                            <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/voice01_sp.jpg" alt="丸山さん">
                                         </picture>
                                     </div>
                                     <div class="p-top-voice__slide-text">
@@ -233,8 +174,8 @@
                                 <a href="./result_details.html" class="p-top-voice__slide swiper-slide">
                                     <div class="p-top-voice__slide-image">
                                         <picture>
-                                            <source media="(min-width: 768px)" srcset="./img/01_top/voice02_pc.jpg">
-                                            <img src="./img/01_top/voice02_pc.jpg" alt="S.Eさん">
+                                            <source media="(min-width: 768px)" srcset="<?php echo get_template_directory_uri(); ?>/img/01_top/voice02_pc.jpg">
+                                            <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/voice02_pc.jpg" alt="S.Eさん">
                                         </picture>
                                     </div>
                                     <div class="p-top-voice__slide-text">
@@ -251,8 +192,8 @@
                                 <a href="./result_details.html" class="p-top-voice__slide swiper-slide">
                                     <div class="p-top-voice__slide-image">
                                         <picture>
-                                            <source media="(min-width: 768px)" srcset="./img/01_top/voice03_pc.jpg">
-                                            <img src="./img/01_top/voice03_pc.jpg" alt="田森さん">
+                                            <source media="(min-width: 768px)" srcset="<?php echo get_template_directory_uri(); ?>/img/01_top/voice03_pc.jpg">
+                                            <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/voice03_pc.jpg" alt="田森さん">
                                         </picture>
                                     </div>
                                     <div class="p-top-voice__slide-text">
@@ -269,8 +210,8 @@
                                 <a href="./result_details.html" class="p-top-voice__slide swiper-slide">
                                     <div class="p-top-voice__slide-image">
                                         <picture>
-                                            <source media="(min-width: 768px)" srcset="./img/01_top/voice04_pc.jpg">
-                                            <img src="./img/01_top/voice04_pc.jpg" alt="S.Eさん">
+                                            <source media="(min-width: 768px)" srcset="<?php echo get_template_directory_uri(); ?>/img/01_top/voice04_pc.jpg">
+                                            <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/voice04_pc.jpg" alt="S.Eさん">
                                         </picture>
                                     </div>
                                     <div class="p-top-voice__slide-text">
@@ -288,10 +229,10 @@
                         </div>
                         <div class="p-top-voice__navigation">
                             <button class="p-top-voice__arrow p-top-voice__arrow--prev" type="button" aria-label="前のスライドへ">
-                                <img src="./img/01_top/voice_arrow1.svg" alt="previous">
+                                <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/voice_arrow1.svg" alt="previous">
                             </button>
                             <button class="p-top-voice__arrow p-top-voice__arrow--next" type="button" aria-label="次のスライドへ">
-                                <img src="./img/01_top/voice_arrow2.svg" alt="next">
+                                <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/voice_arrow2.svg" alt="next">
                             </button>
                         </div>
                     </div>
@@ -348,7 +289,7 @@
                             </div>
                         </div>
                         <div class="p-top-flow__arrow">
-                            <img src="./img/01_top/vision02_pc.svg" alt="arrow">
+                            <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/vision02_pc.svg" alt="arrow">
                         </div>
                     </div>
                 </div>
@@ -368,7 +309,7 @@
                                 <dt>
                                     <button class="p-top-faq__question" type="button" aria-expanded="false" aria-controls="faq-answer-1">
                                         <span class="p-top-faq__icon">
-                                            <img src="./img/01_top/faq-q.svg" alt="">
+                                            <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/faq-q.svg" alt="">
                                         </span>
                                         <span class="p-top-faq__text">
                                             どのような生徒さんがどれぐらいの期間で稼いでいますか？
@@ -378,7 +319,7 @@
                                 <dd class="p-top-faq__answer" id="faq-answer-1">
                                     <div class="p-top-faq__answer-inner">
                                         <div class="p-top-faq__icon">
-                                            <img src="./img/01_top/faq-a.svg" alt="回答">
+                                            <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/faq-a.svg" alt="回答">
                                         </div>
                                         <div class="p-top-faq__text">
                                             <p>
@@ -393,7 +334,7 @@
                                 <dt>
                                     <button class="p-top-faq__question" type="button" aria-expanded="false" aria-controls="faq-answer-2">
                                         <span class="p-top-faq__icon">
-                                            <img src="./img/01_top/faq-q.svg" alt="">
+                                            <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/faq-q.svg" alt="">
                                         </span>
                                         <span class="p-top-faq__text">
                                             途中でプランを変更することは可能ですか？
@@ -403,7 +344,7 @@
                                 <dd class="p-top-faq__answer" id="faq-answer-2">
                                     <div class="p-top-faq__answer-inner">
                                         <div class="p-top-faq__icon">
-                                            <img src="./img/01_top/faq-a.svg" alt="回答">
+                                            <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/faq-a.svg" alt="回答">
                                         </div>
                                         <div class="p-top-faq__text">
                                             <p>
@@ -418,7 +359,7 @@
                                 <dt>
                                     <button class="p-top-faq__question" type="button" aria-expanded="false" aria-controls="faq-answer-3">
                                         <span class="p-top-faq__icon">
-                                            <img src="./img/01_top/faq-q.svg" alt="">
+                                            <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/faq-q.svg" alt="">
                                         </span>
                                         <span class="p-top-faq__text">
                                             入学金などの分割払いはできますか？
@@ -428,7 +369,7 @@
                                 <dd class="p-top-faq__answer" id="faq-answer-3">
                                     <div class="p-top-faq__answer-inner">
                                         <div class="p-top-faq__icon">
-                                            <img src="./img/01_top/faq-a.svg" alt="回答">
+                                            <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/faq-a.svg" alt="回答">
                                         </div>
                                         <div class="p-top-faq__text">
                                             <p>
@@ -443,7 +384,7 @@
                                 <dt>
                                     <button class="p-top-faq__question" type="button" aria-expanded="false" aria-controls="faq-answer-4">
                                         <span class="p-top-faq__icon">
-                                            <img src="./img/01_top/faq-q.svg" alt="">
+                                            <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/faq-q.svg" alt="">
                                         </span>
                                         <span class="p-top-faq__text">
                                             休学することも可能ですか？
@@ -453,7 +394,7 @@
                                 <dd class="p-top-faq__answer" id="faq-answer-4">
                                     <div class="p-top-faq__answer-inner">
                                         <div class="p-top-faq__icon">
-                                            <img src="./img/01_top/faq-a.svg" alt="回答">
+                                            <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/faq-a.svg" alt="回答">
                                         </div>
                                         <div class="p-top-faq__text">
                                             <p>
@@ -480,8 +421,8 @@
                         <a class="p-top-blog__item" href="./blog_details.html">
                             <div class="p-top-blog__image">
                                 <picture>
-                                    <source media="(min-width: 768px)" srcset="./img/01_top/blog01_pc.jpg">
-                                    <img src="./img/01_top/blog01_sp.jpg" alt="SNS">
+                                    <source media="(min-width: 768px)" srcset="<?php echo get_template_directory_uri(); ?>/img/01_top/blog01_pc.jpg">
+                                    <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/blog01_sp.jpg" alt="SNS">
                                 </picture>
                                 <div class="p-top-blog__caption c-label">
                                     <p>
@@ -506,8 +447,8 @@
                         <a class="p-top-blog__item" href="./blog_details.html">
                             <div class="p-top-blog__image">
                                 <picture>
-                                    <source media="(min-width: 768px)" srcset="./img/01_top/blog02_pc.jpg">
-                                    <img src="./img/01_top/blog02_sp.jpg" alt="集客方法">
+                                    <source media="(min-width: 768px)" srcset="<?php echo get_template_directory_uri(); ?>/img/01_top/blog02_pc.jpg">
+                                    <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/blog02_sp.jpg" alt="集客方法">
                                 </picture>
                                 <div class="p-top-blog__caption c-label">
                                     <p>
@@ -532,8 +473,8 @@
                         <a class="p-top-blog__item" href="./blog_details.html">
                             <div class="p-top-blog__image">
                                 <picture>
-                                    <source media="(min-width: 768px)" srcset="./img/01_top/blog03_pc.jpg">
-                                    <img src="./img/01_top/blog03_sp.jpg" alt="ギター">
+                                    <source media="(min-width: 768px)" srcset="<?php echo get_template_directory_uri(); ?>/img/01_top/blog03_pc.jpg">
+                                    <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/blog03_sp.jpg" alt="ギター">
                                 </picture>
                                 <div class="p-top-blog__caption c-label">
                                     <p>
@@ -561,83 +502,7 @@
                     </div>
                 </div>
             </div>
-            <!-- お問い合わせ・トップへ戻るボタン -->
-            <div class="p-footer-actions p-footer-actions--sticky">
-                <div class="p-footer-actions__inquiry">
-                    <a href="./contact.html" class="c-inquiry">お問い合わせ</a>
-                </div>
-                <a href="#" class="c-top p-footer-actions__top">
-                    <div class="btn__top-icon">
-                        <img src="./img/01_top/arrow-top.svg" alt="トップへ戻る">
-                    </div>
-                </a>
-            </div>
+            <?php get_template_part('template-parts/fix-area'); ?>
         </main>
 
-        <footer>
-            <div class="l-footer p-footer">
-                <div class="l-inner">
-                    <div class="p-footer__contents">
-                        <!-- ナビゲーション設置 -->
-                        <nav class="p-footer__nav">
-                            <ul class="p-footer__nav-list">
-                                <li class="p-footer__nav-item">
-                                    <a href="./index.html" class="p-footer__nav-link">ホーム</a>
-                                </li>
-                                <li class="p-footer__nav-item">
-                                    <a href="./plan.html" class="p-footer__nav-link">料金</a>
-                                </li>
-                                <li class="p-footer__nav-item">
-                                    <a href="./blog_list.html" class="p-footer__nav-link">ブログ</a>
-                                </li>
-                                <li class="p-footer__nav-item">
-                                    <a href="./result_list.html" class="p-footer__nav-link">卒業実績</a>
-                                </li>
-                            </ul>
-                        </nav>
-                        <div class="p-footer__logo">
-                            <a href="./index.html#">
-                                <img src="./img/01_top/logo_footer.svg" alt="logo">
-                            </a>
-                        </div>
-                        <!-- コピーライト -->
-                        <div class="p-footer__copyright">
-                            <p>
-                                Copyright &copy; 0000 KITAMURA music school Inc.<br class="sp">All Rights
-                            </p>
-                        </div>
-                    </div>
-                    <!-- SNSアイコン -->
-                    <ul class="p-footer__sns">
-                        <li class="p-footer__sns-item">
-                            <a href="https://x.com/home" class="p-footer__sns-link" target="_blank" rel="noopener noreferrer">
-                                <img src="./img/01_top/icon-twitter.svg" alt="twitter">
-                            </a>
-                        </li>
-                        <li class="p-footer__sns-item">
-                            <a href="https://www.facebook.com/" class="p-footer__sns-link" target="_blank" rel="noopener noreferrer">
-                                <img src="./img/01_top/icon-facebook.svg" alt="facebook">
-                            </a>
-                        </li>
-                        <li class="p-footer__sns-item">
-                            <a href="https://www.youtube.com/" class="p-footer__sns-link" target="_blank" rel="noopener noreferrer">
-                                <img src="./img/01_top/icon-youtube.svg" alt="youtube">
-                            </a>
-                        </li>
-                        <li class="p-footer__sns-item">
-                            <a href="https://www.instagram.com/" class="p-footer__sns-link p-footer__sns-link--instagram" target="_blank" rel="noopener noreferrer">
-                                <img src="./img/01_top/icon-instagram.svg" alt="instagram">
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </footer>
-
-    </div>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/top.js"></script>
-</body>
-</html>
+<?php get_footer(); ?>

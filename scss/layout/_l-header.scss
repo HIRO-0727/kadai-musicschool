@@ -1,0 +1,28 @@
+@use '../foundation/mixin' as *;
+
+.l-header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+}
+
+.l-header__nav {
+    position: fixed;
+    top: 5rem;
+    right: -120%;
+    visibility: hidden;
+
+    &.active {
+        right: 0;
+        visibility: visible;
+    }
+
+    @include pc {
+        position: static;
+        top: auto;
+        right: auto;
+        visibility: visible;
+    }
+}

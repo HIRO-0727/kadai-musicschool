@@ -1,0 +1,282 @@
+@use '../../foundation/mixin' as *;
+@use '../../foundation/variable' as *;
+
+.p-blog-detail {
+    padding-top: 5rem;
+
+    @include pc {
+        padding-top: 7rem;
+        padding-bottom: 12.7rem;
+
+        display: flex;
+        column-gap: 3rem;
+    }
+
+    &__main {
+        width: 100%;
+        
+        @include pc {
+            width: 60rem;
+        }
+    }
+    
+    &__eyecatch {
+        position: relative;
+        width: 100%;
+        height: auto;
+
+        @include pc {
+            width: 60rem;
+            height: auto;
+            flex-shrink: 0;
+        }
+    }
+
+    &__caption {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+
+        width: 9rem;
+
+        @include pc {
+            width: 8rem;
+        }
+    }
+
+    &__title {
+        margin-top: 3rem;
+        
+        font-size: 2rem;
+        line-height: calc(30 /20);
+        font-weight: 700;
+
+        @include pc {
+            margin-top: 4.6rem;
+            
+            font-size: 2.5rem;
+            line-height: calc(40 / 25);
+        }
+    }
+
+    &__date {
+        margin-top: 0.6rem;
+        font-size: 1.7rem;
+        line-height: calc(30 / 17);
+    }
+
+    &__sns {
+        margin-top: 2.1rem;
+        
+        display: flex;
+        column-gap: 0.3rem;
+    }
+
+    &__sns-link {
+        @include pc {
+            transition: opacity 0.4s;
+
+            &:hover {
+                opacity: 0.7;
+            }
+        }
+    }
+
+    &__intro {
+        margin-top: 2.7rem;
+
+        @include pc {
+            margin-top: 4.8rem;
+            font-size: 1.8rem;
+            line-height: calc(30 / 18);
+        }
+    }
+
+    &__piano {
+        margin-top: 3.9rem;
+
+        @include pc {
+            margin-top: 3.3rem;
+        }
+    }
+
+    &__heading {
+        font-size: 2rem;
+        line-height: calc(30 / 20);
+        font-weight: 700;
+
+        @include pc {
+            line-height: calc(40 / 20);
+        }
+    }
+
+    &__desc {
+        margin-top: 1.7rem;
+
+        @include pc {
+            margin-top: 1.5rem;
+            font-size: 1.8rem;
+            line-height: calc(30 / 18);
+        }
+    }
+
+    &__image {
+        margin-top: 3.9rem;
+        width: 100%;
+
+        @include pc {
+            margin-top: 1.7rem;
+            width: 33.5rem;
+            height: auto;
+            flex-shrink: 0;
+        }
+    }
+
+    &__bullet {
+        margin-top: 2.7rem;
+        padding-bottom: 3.9rem;
+        border-bottom: solid 1px #808080;
+
+        @include pc {
+            margin-top: 2.8rem;
+            font-size: 1.8rem;
+            line-height: calc(30 / 18);
+            padding-bottom: 4.1rem;
+        }
+    }
+
+    &__subsection {
+        margin-top: 5rem;
+
+        @include pc {
+            margin-top: 4.2rem;
+        }
+    }
+
+    &__subhead {
+        position: relative;
+        padding-left: 1.0rem;
+        
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: calc(30 / 20);
+
+        @include pc {
+            line-height: calc(40 / 20);
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 10px;
+            width: 3px;
+            background-color: #000;
+
+            @include pc {
+                top: 8px;
+                bottom: 12px;
+            }
+        }
+    }
+
+    &__quote {
+        margin-top: 2.0rem;
+        width: 100%;
+
+        display: flex;
+        align-items: flex-start;
+        column-gap: 1.8rem;
+        background: #e8e8e8;
+        padding: 1.7rem 2rem 1.1rem 2.6rem;
+
+        @include pc {
+            margin-top: 1.7rem;
+            padding: 1.8rem 3rem 1rem;
+            column-gap: 1rem;
+            
+        }
+    }
+
+    &__quote-icon {
+        width: 2.7rem;
+        height: auto;
+        flex-shrink: 0;
+        padding-top: 0.5rem;
+
+        @include pc {
+            padding-top: 0;
+        }
+    }
+
+    &__quote-desc {
+        flex: 1;
+
+        @include pc {
+            font-size: 1.8rem;
+            line-height: calc(30 / 18);
+        }
+    }
+
+    &__textlink {
+        margin-top: 2.7rem;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: calc(33 / 20);
+        color: $color-main;
+
+        @include pc {
+            transition: opacity 0.4s;
+
+            &:hover {
+                    opacity: 0.7;
+                }
+        }
+
+        a {
+            text-decoration-line: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.2em;
+
+            @include pc {
+                text-underline-offset: 0.15em;
+
+            }
+        }
+    }
+
+    // 前後の記事・関連記事のページ固有調整
+    &__reference {
+        margin-top: 4.5rem;
+
+        @include pc {
+            margin-top: 5.4rem;
+        }
+    }
+
+    &__related-contents {
+        margin-top: 2.1rem;
+        row-gap: 2.1rem;
+
+        @include pc {
+            margin-top: 3rem;
+            row-gap: 3rem;
+        }
+    }
+
+    &__related-title {
+        margin-top: 0.9rem;
+
+        @include pc {
+            margin-top: 0;
+        }
+    }
+}
+
+// サイドバーは_p-blog-sidebar.scssに記載
+
+
+
+

@@ -1,0 +1,249 @@
+@use '../../foundation/mixin' as *;
+@use '../../foundation/variable' as *;
+
+.p-plan-monthly {
+    --inner-width-sp: calc(100% - 4rem);
+    padding-top: 3.6rem;
+    padding-bottom: 12.4rem;
+
+    @include pc {
+        padding-top: 5.7rem;
+        padding-bottom: 16.3rem;
+    }
+
+    &__contents {
+        margin-top: 0.7rem;
+
+        @include pc {
+            margin-top: 4.8rem;
+        }
+    }
+
+    // 横スクロール用の枠
+    &__scroll {
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #cb0000;
+            outline-offset: 4px;
+        }
+    }
+
+    &__scroll-control {
+        // margin-top: 1.7rem 0 0;
+
+        -webkit-appearance: none;
+        appearance: none;
+        display: block;
+        width: 100%;
+        height: 25px;
+        margin: 1.7rem 0 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        cursor: pointer;
+
+        // Chrome・Safari・Edge：バー
+        &::-webkit-slider-runnable-track {
+            height: 25px;
+            border: 0;
+            border-radius: 0;
+            background-color: rgba(#505050, 0.149);
+        }
+
+        // Chrome・Safari・Edge：つまみ
+        &::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100px;
+            height: 23px;
+            margin-top: 1px;
+            border: 0;
+            border-radius: 0;
+            background-color: rgba(#505050, 0.251);
+            box-shadow: none;
+        }
+
+        // Firefox：バー
+        &::-moz-range-track {
+            height: 25px;
+            border: 0;
+            border-radius: 0;
+            background-color: rgba(#505050, 0.149);
+        }
+
+        // Firefox：つまみ（上下は中央に配置される）
+        &::-moz-range-thumb {
+            width: 100px;
+            height: 23px;
+            border: 0;
+            border-radius: 0;
+            background-color: rgba(#505050, 0.251);
+            box-shadow: none;
+        }
+
+        &:disabled {
+            display: none;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #cb0000;
+            outline-offset: 4px;
+        }
+
+        @include pc {
+            display: none;
+        }
+    }
+
+    // 8行×4列。幅を4等分し、SPは16.75rem・PCは22remにする
+    &__table {
+        width: 67rem;
+        table-layout: fixed;
+        border-collapse: separate;
+        border-spacing: 0;
+        isolation: isolate;
+
+        @include pc {
+            width: 88rem;
+        }
+    }
+
+    &__row {
+        height: 8.5rem;
+
+        &--spacer {
+            height: 3rem;
+        }
+
+        &--plan {
+            height: 6.6rem;
+
+            @include pc {
+                height: 5rem;
+            }
+        }
+
+        &--shade {
+            > .p-plan-monthly__cell {
+                background-color: #e5e5e5;
+            }
+        }
+
+        &--price {
+            > .p-plan-monthly__cell {
+                border-top: 1px solid #808080;
+                font-weight: 700;
+            }
+        }
+    }
+
+    &__cell {
+        padding: 0;
+        border: 0;
+        border-right: 1px solid #808080;
+        background-color: #fff;
+        font-size: 1.6rem;
+        font-weight: 500;
+        line-height: calc(25 / 16);
+        text-align: center;
+        vertical-align: middle;
+        overflow-wrap: anywhere;
+
+        @include pc {
+            font-size: 1.7rem;
+            line-height: calc(25 / 17);
+        }
+
+        &:last-child {
+            border-right: 0;
+        }
+
+        > .c-plan-mark {
+            display: flex;
+            width: max-content;
+            margin-inline: auto;
+        }
+
+        &--empty {
+            border: 0;
+            background-color: #fff;
+        }
+
+        &--label {
+            padding-left: 1rem;
+            text-align: left;
+
+            @include pc {
+                padding-left: 2rem;
+            }
+        }
+
+        &--plan {
+            border-right: 0;
+            background-color: #000;
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: calc(25 / 20);
+
+            @include pc {
+                line-height: calc(33 / 20);
+            }
+        }
+
+        &--recommended {
+            background-color: $color-main;
+        }
+
+        &--price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: calc(33 / 22);
+
+            &:nth-child(3) {
+                color: $color-main;
+            }
+        }
+    }
+
+    &__recommend {
+        display: block;
+        font-size: 1.7rem;
+        line-height: calc(33 / 17);
+    }
+
+    &__service {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.8rem;
+        width: 100%;
+        height: 8.5rem;
+        padding-bottom: 1.5rem;
+    }
+
+    &__detail {
+        font-size: 1.7rem;
+        line-height: calc(25 / 17);
+    }
+}
+
+.p-plan-monthly__desc {
+    margin-top: 1.7rem;
+    
+    @include pc {
+        font-size: 1.7rem;
+        line-height: calc(25 / 17);
+        margin-top: 2.8rem;
+    }
+}

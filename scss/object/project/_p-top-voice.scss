@@ -1,0 +1,157 @@
+@use '../../foundation/mixin' as *;
+@use '../../foundation/variable' as *;
+
+.p-top-voice {
+    padding-top: 4.6rem;
+    padding-bottom: 5rem;
+
+    @include pc {
+        padding-top: 4.4rem;
+        padding-bottom: 8rem;
+    }
+}
+
+.p-top-voice__slider {
+    position: relative;
+    margin-top: 3.9rem;
+
+    @include pc {
+        margin-top: 3.6rem;
+    }
+}
+
+.p-top-voice .p-top-voice__slide {
+    width: 100%;
+    margin-top: 0;
+
+    @include pc {
+        $slide-gap: 3.5rem;
+
+        width: calc((100% - $slide-gap * 2) / 3);
+        margin-inline-end: $slide-gap;
+    }
+}
+
+.p-top-voice__slide {
+    @include pc {
+        &:hover {
+            .p-top-voice__slide-image img {
+                transform: scale(1.1);
+            }
+
+            .p-top-voice__slide-text {
+                opacity: 0.7;
+            }
+        }
+    }
+}
+
+.p-top-voice .p-top-voice__slide-image,
+.p-top-voice__navigation {
+    aspect-ratio: 335 / 200;
+
+    @include pc {
+        aspect-ratio: auto;
+        height: 19rem;
+    }
+}
+
+.p-top-voice .p-top-voice__slide-image {
+    position: relative;
+
+    img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        object-fit: cover;
+
+        @include pc {
+            transform-origin: center center;
+            transition: transform 0.4s ease;
+        }
+    }
+
+    @include pc {
+        overflow: visible;
+    }
+}
+
+.p-top-voice__slide-text {
+    margin-top: 2.7rem;
+
+    @include pc {
+        margin-top: 1.7rem;
+        transition: opacity 0.4s;
+    }
+}
+
+.p-top-voice__slide-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: calc(33 / 22);
+    color: #fff;
+    text-align: center;
+}
+
+.p-top-voice__slide-desc {
+    margin-top: 1rem;
+    font-size: 1.8rem;
+    line-height: calc(30 / 18);
+    color: #fff;
+}
+
+.p-top-voice__navigation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+}
+
+.p-top-voice__arrow {
+    position: absolute;
+    bottom: 15%;
+    z-index: 2;
+
+    display: block;
+    width: 2.8rem;
+    height: 3.7rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+
+    @include pc {
+        bottom: 3rem;
+    }
+
+    > img {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    &--prev {
+        left: 0;
+
+        @include pc {
+            left: auto;
+            right: calc(100% + 1.9rem); // インナー左端からボタン右端までの距離
+        }
+    }
+
+    &--next {
+        right: 0;
+
+        @include pc {
+            right: auto;
+            left: calc(100% + 1.9rem); // インナー右端からボタン左端までの距離
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 4px;
+    }
+}

@@ -1,0 +1,66 @@
+@use '../../foundation/mixin' as *;
+
+.p-footer-actions {
+    --top-gap: 1.8rem;
+    --top-right: 2rem;
+
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 900;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s, visibility 0.4s;
+
+    &--sticky {
+        position: sticky;
+        left: auto;
+    }
+
+    @include pc {
+        --top-gap: 2.9rem;
+        --top-right: 11.6rem;
+    }
+
+    &--contact {
+        --top-right: 3rem;
+
+        @include pc {
+            --top-gap: 3rem;
+            --top-right: 10rem;
+        }
+    }
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+
+        .c-inquiry,
+        .p-footer-actions__top {
+            pointer-events: auto;
+        }
+    }
+
+    &__inquiry {
+        display: flex;
+        justify-content: center;
+
+        @include pc {
+            justify-content: flex-end;
+        }
+    }
+
+    &__inquiry--contact {
+        display: none;
+    }
+
+    &__top {
+        position: absolute;
+        bottom: calc(100% + var(--top-gap));
+        right: var(--top-right);
+        opacity: 1;
+        visibility: inherit;
+    }
+}

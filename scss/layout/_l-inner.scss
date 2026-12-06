@@ -1,0 +1,16 @@
+@use '../foundation/mixin' as *;
+
+.l-inner {
+    width: var(--inner-width-sp, calc(100% - 4rem)); // SPでは左右に2remずつの余白を確保
+    margin: 0 auto;
+
+    @include pc {
+        width: 88rem;
+    }
+}
+
+.p-top-voice__inner {
+    @include pc {
+        width: min(88rem, calc(100% - 12rem));
+    }
+}

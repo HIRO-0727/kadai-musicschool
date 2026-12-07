@@ -13,19 +13,7 @@
                 </div>
 
             </div>
-            <nav class="c-breadcrumb c-breadcrumb--linked p-plan-breadcrumb" aria-label="パンくずリスト">
-                <div class="l-inner c-breadcrumb__inner">
-                    <ol class="c-breadcrumb__list">
-                        <li class="c-breadcrumb__item">
-                            <a class="c-breadcrumb__link" href="./index.html">ホーム</a>
-                        </li>
-                        <li class="c-breadcrumb__item">
-                            <span class="c-breadcrumb__separator" aria-hidden="true">＞</span>
-                            <span class="c-breadcrumb__current" aria-current="page">プラン・料金</span>
-                        </li>
-                    </ol>
-                </div>
-            </nav>
+            <?php get_template_part('template-parts/breadcrumbs', null, array('class' => 'p-plan-breadcrumb')); ?>
 
             <!-- 料金セクション -->
             <section class="p-plan-price">

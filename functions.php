@@ -73,3 +73,32 @@ function kadai_musicschool_enqueue_assets() {
   }
 }
 add_action('wp_enqueue_scripts', 'kadai_musicschool_enqueue_assets');
+
+// ブログ一覧のメインクエリを公開日の降順で1ページ10件にする。
+function kadai_musicschool_set_blog_archive_query($query) {
+  if (!is_admin() && $query->is_main_query() && $query->is_post_type_archive('blog')) {
+    $query->set('posts_per_page', 10);
+    $query->set('orderby', array('date' => 'DESC', 'ID' => 'DESC'));
+  }
+}
+add_action('pre_get_posts', 'kadai_musicschool_set_blog_archive_query');
+
+// ホームのパンくずを静的版と同じ表記にする。
+function kadai_musicschool_breadcrumb_title($title, $types) {
+  if (in_array('home', $types, true)) {
+    return 'ホーム';
+  }
+
+  return $title;
+}
+add_filter('bcn_breadcrumb_title', 'kadai_musicschool_breadcrumb_title', 10, 2);
+
+// 区切りがプラグインの初期値の場合も、静的版と同じ記号と間隔にする。
+function kadai_musicschool_breadcrumb_separator($separator) {
+  if (trim($separator) === '&gt;') {
+    return '<span class="c-breadcrumb__separator" aria-hidden="true">＞</span>';
+  }
+
+  return $separator;
+}
+add_filter('bcn_display_separator', 'kadai_musicschool_breadcrumb_separator');

@@ -13,6 +13,15 @@
         @include pc {
             margin-top: 3.8rem;
         }
+
+        .p-article-list__image img {
+            aspect-ratio: 335 / 200;
+            object-fit: cover;
+
+            @include pc {
+                aspect-ratio: 260 / 184;
+            }
+        }
     }
 
     &__pagination {

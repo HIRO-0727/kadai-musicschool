@@ -1,16 +1,7 @@
 <?php get_header(); ?>
         <main class="l-main">
             <!-- パンくずリスト -->
-            <nav class="c-breadcrumb c-breadcrumb--linked c-breadcrumb--tall p-blog-breadcrumb" aria-label="パンくずリスト">
-                <div class="l-inner c-breadcrumb__inner">
-                    <ol class="c-breadcrumb__list">
-                        <li class="c-breadcrumb__item p-blog-breadcrumb__home"><a class="c-breadcrumb__link" href="./index.html">ホーム</a><span class="c-breadcrumb__separator" aria-hidden="true">＞</span></li>
-                        <li class="c-breadcrumb__item p-blog-breadcrumb__blog"><a class="c-breadcrumb__link" href="./blog_list.html">ブログ</a><span class="c-breadcrumb__separator" aria-hidden="true">＞</span></li>
-                        <li class="c-breadcrumb__item p-blog-breadcrumb__category"><a class="c-breadcrumb__link" href="./blog_list.html">ギター</a><span class="c-breadcrumb__separator" aria-hidden="true">＞</span></li>
-                        <li class="c-breadcrumb__item p-blog-breadcrumb__article"><span class="c-breadcrumb__current" aria-current="page">アルペジオが劇的に向上する３つの習慣</span></li>
-                    </ol>
-                </div>
-            </nav>
+            <?php get_template_part('template-parts/breadcrumbs', null, array('class' => 'c-breadcrumb--tall p-blog-breadcrumb')); ?>
             <div class="l-inner">
                 <div class="p-blog-detail">
                     <!-- ブログ本文 -->

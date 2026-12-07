@@ -160,6 +160,11 @@
         background: #e8e8e8;
         flex-shrink: 0;
 
+        img {
+            height: 100%;
+            object-fit: cover;
+        }
+
         @include pc {
             width: 9.5rem;
             height: 7.5rem;

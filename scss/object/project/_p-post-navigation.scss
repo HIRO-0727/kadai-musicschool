@@ -1,8 +1,10 @@
 @use '../../foundation/mixin' as *;
 
 .p-post-navigation {
+    $mobile-gap: 2.2rem;
+
     display: flex;
-    column-gap: 2.2rem;
+    column-gap: $mobile-gap;
 
     @include pc {
         column-gap: 7.9rem;
@@ -52,6 +54,11 @@
             display: block;
             width: 9.8rem;
             flex-shrink: 0;
+
+            img {
+                aspect-ratio: 98 / 68;
+                object-fit: cover;
+            }
         }
     }
 
@@ -74,6 +81,16 @@
     &__item {
         flex: 1;
         min-width: 0;
+
+        @include sp {
+            &:only-child {
+                flex: 0 1 calc((100% - $mobile-gap) / 2);
+            }
+        }
+
+        &--next:only-child {
+            margin-inline-start: auto;
+        }
 
         @include pc {
             flex: 0 1 auto;

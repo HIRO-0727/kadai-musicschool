@@ -3,6 +3,7 @@ $current_post_id = get_the_ID();
 $post_type = get_post_type($current_post_id);
 $taxonomy_map = array(
     'blog' => 'blog_cate',
+    'result' => 'genre',
 );
 
 if (!isset($taxonomy_map[$post_type])) {
@@ -36,38 +37,43 @@ $related_query = new WP_Query(array(
 if (!$related_query->have_posts()) {
     return;
 }
+
+$is_result = $post_type === 'result';
+$fallback_image = get_template_directory_uri() . ($is_result
+    ? '/img/09_result_details/result_detail_eyecatch'
+    : '/img/04_b_detail/bd-kanren');
 ?>
 <div class="p-related-posts">
     <div class="c-title-banner c-title-banner--related">
         <h2>関連記事</h2>
     </div>
-    <div class="p-related-posts__contents p-blog-detail__related-contents">
+    <div class="p-related-posts__contents<?php echo $is_result ? '' : ' p-blog-detail__related-contents'; ?>">
         <?php while ($related_query->have_posts()) : $related_query->the_post(); ?>
             <?php
             $related_terms = get_the_terms(get_the_ID(), $taxonomy);
             $thumbnail = get_the_post_thumbnail(get_the_ID(), 'medium', array(
                 'alt' => '',
-                'sizes' => '(min-width: 768px) 200px, 160px',
+                'sizes' => $is_result ? '(min-width: 768px) 260px, 160px' : '(min-width: 768px) 200px, 160px',
             ));
             ?>
             <a href="<?php echo esc_url(get_permalink()); ?>" class="p-related-posts__item">
-                <div class="p-related-posts__image p-blog-detail__related-image">
+                <div class="p-related-posts__image <?php echo $is_result ? 'p-result-detail__related-image' : 'p-blog-detail__related-image'; ?>">
                     <?php if ($thumbnail) : ?>
                         <?php echo $thumbnail; ?>
                     <?php else : ?>
                         <picture>
-                            <source media="(min-width: 768px)" srcset="<?php echo esc_url(get_template_directory_uri() . '/img/04_b_detail/bd-kanren-pc.jpg'); ?>">
-                            <img src="<?php echo esc_url(get_template_directory_uri() . '/img/04_b_detail/bd-kanren-sp.jpg'); ?>" alt="">
+                            <source media="(min-width: 768px)" srcset="<?php echo esc_url($fallback_image . '-pc.jpg'); ?>">
+                            <img src="<?php echo esc_url($fallback_image . '-sp.jpg'); ?>" alt="">
                         </picture>
                     <?php endif; ?>
                     <?php if (!empty($related_terms) && !is_wp_error($related_terms)) : ?>
-                        <div class="p-related-posts__label c-label">
+                        <div class="p-related-posts__label<?php echo $is_result ? ' p-result-detail__related-label' : ''; ?> c-label">
                             <p><?php echo esc_html($related_terms[0]->name); ?></p>
                         </div>
                     <?php endif; ?>
                 </div>
                 <div class="p-related-posts__text">
-                    <div class="p-related-posts__title p-blog-detail__related-title">
+                    <div class="p-related-posts__title<?php echo $is_result ? '' : ' p-blog-detail__related-title'; ?>">
                         <h3><?php echo esc_html(wp_trim_words(get_the_title(), 32, '...')); ?></h3>
                     </div>
                     <div class="p-related-posts__date">

@@ -74,14 +74,14 @@ function kadai_musicschool_enqueue_assets() {
 }
 add_action('wp_enqueue_scripts', 'kadai_musicschool_enqueue_assets');
 
-// ブログ一覧のメインクエリを公開日の降順で1ページ10件にする。
-function kadai_musicschool_set_blog_archive_query($query) {
-  if (!is_admin() && $query->is_main_query() && $query->is_post_type_archive('blog')) {
+// ブログと卒業実績の一覧を公開日の降順で1ページ10件にする。
+function kadai_musicschool_set_archive_query($query) {
+  if (!is_admin() && $query->is_main_query() && $query->is_post_type_archive(array('blog', 'result'))) {
     $query->set('posts_per_page', 10);
     $query->set('orderby', array('date' => 'DESC', 'ID' => 'DESC'));
   }
 }
-add_action('pre_get_posts', 'kadai_musicschool_set_blog_archive_query');
+add_action('pre_get_posts', 'kadai_musicschool_set_archive_query');
 
 // ホームのパンくずを静的版と同じ表記にする。
 function kadai_musicschool_breadcrumb_title($title, $types) {
@@ -102,3 +102,10 @@ function kadai_musicschool_breadcrumb_separator($separator) {
   return $separator;
 }
 add_filter('bcn_display_separator', 'kadai_musicschool_breadcrumb_separator');
+
+//管理画面で 投稿メニュー を非表示
+function remove_menus () {
+  global $menu;
+  remove_menu_page( 'edit.php' );
+}
+add_action('admin_menu', 'remove_menus');

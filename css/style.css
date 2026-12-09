@@ -2865,6 +2865,16 @@ img {
   width: 100%;
   height: auto;
 }
+.p-blog-detail__eyecatch img {
+  aspect-ratio: 335/200;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+@media (min-width: 768px) {
+  .p-blog-detail__eyecatch img {
+    aspect-ratio: 600/350;
+  }
+}
 @media (min-width: 768px) {
   .p-blog-detail__eyecatch {
     width: 60rem;
@@ -3825,13 +3835,19 @@ img {
   position: relative;
   display: block;
   width: 100%;
+}
+@media (min-width: 768px) {
+  .p-results-list__image {
+    width: 38.7rem;
+  }
+}
+.p-results-list__image img {
   aspect-ratio: 335/236;
   -o-object-fit: cover;
      object-fit: cover;
 }
 @media (min-width: 768px) {
-  .p-results-list__image {
-    width: 38.7rem;
+  .p-results-list__image img {
     aspect-ratio: 387/273;
   }
 }
@@ -3888,6 +3904,16 @@ img {
   position: relative;
   width: 100%;
   height: auto;
+}
+.p-result-detail__eyecatch img {
+  aspect-ratio: 335/236;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+@media (min-width: 768px) {
+  .p-result-detail__eyecatch img {
+    aspect-ratio: 880/400;
+  }
 }
 .p-result-detail__caption {
   position: absolute;

@@ -22,6 +22,76 @@
         @include pc {
             margin-top: 6.5rem;
         }
+
+        .c-form__input-area > dl + dl {
+            margin-top: 1.3rem;
+
+            @include pc {
+                margin-top: 3rem;
+            }
+        }
+
+        .wpcf7-form-control-wrap {
+            display: block;
+        }
+
+        .pc-none {
+            @include pc {
+                display: none;
+            }
+        }
+
+        .sp-none {
+            @include sp {
+                display: none;
+            }
+        }
+
+        .wpcf7-checkbox {
+            .wpcf7-list-item {
+                margin: 0;
+            }
+
+            .wpcf7-list-item-label::before,
+            .wpcf7-list-item-label::after {
+                content: none;
+            }
+
+            label:has(> input[type="checkbox"]:focus-visible)::before {
+                outline: 2px solid currentColor;
+                outline-offset: 2px;
+            }
+        }
+
+        .c-form__submit-area {
+            position: relative;
+        }
+
+        .wpcf7-spinner {
+            position: absolute;
+            top: 50%;
+            right: 1rem;
+            margin: 0;
+            transform: translateY(-50%);
+        }
+
+        .wpcf7-not-valid-tip {
+            margin-top: 6px;
+            color: $color-main;
+        }
+
+        .wpcf7 form.invalid .wpcf7-response-output,
+        .wpcf7 form.sent .wpcf7-response-output {
+            border: none;
+            font-size: 1.8rem;
+            text-align: center;
+            color: $color-main;
+
+            @include sp {
+                font-size: 1.6rem;
+                line-height: 1.5;
+            }
+        }
     }
 
     
@@ -35,7 +105,8 @@
         }
     }
 
-    &__item {
+    &__item,
+    &__form .c-form__input-area > dl {
         display: flex;
         flex-direction: column;
         row-gap: 0.2rem;
@@ -46,7 +117,8 @@
         }
     }
 
-    &__label {
+    &__label,
+    &__form .c-form__input-area > dl > dt {
         line-height: calc(33 / 16);
         width: 11.2rem;
 
@@ -58,30 +130,33 @@
             padding-top: 0.7rem;
         }
 
-        &--2 {
-            width: 16rem;
-            line-height: calc(29 / 16);
-
-            @include pc {
-                width: 14rem;
-                padding-top: 0;
-                line-height: calc(30 / 20);
-            }
-        }
-
-        &--3 {
-            width: 16rem;
-
-            @include pc {
-                width: 14rem;
-                line-height: calc(33 / 20);
-                padding-top: 0.6rem;
-            }
-        }
-
     }
 
-    &__input-wrap {
+    &__label--2,
+    &__form .c-form__input-area > dl:has(> .checkbox-dd) > dt {
+        width: 16rem;
+        line-height: calc(29 / 16);
+
+        @include pc {
+            width: 14rem;
+            padding-top: 0;
+            line-height: calc(30 / 20);
+        }
+    }
+
+    &__label--3,
+    &__form .c-form__input-area > dl:has(.wpcf7-textarea) > dt {
+        width: 16rem;
+
+        @include pc {
+            width: 14rem;
+            line-height: calc(33 / 20);
+            padding-top: 0.6rem;
+        }
+    }
+
+    &__input-wrap,
+    &__form .c-form__input-area > dl > dd:has(.wpcf7-text) {
         width: 100%;
 
         @include pc {
@@ -89,7 +164,8 @@
         }
     }
 
-    &__input {
+    &__input,
+    &__form .wpcf7-text {
         height: 4rem;
         border: solid #808080 1px;
         width: 100%;
@@ -103,7 +179,8 @@
         }
     }
 
-    &__check {
+    &__check,
+    &__form .c-form__input-area > dl:has(> .checkbox-dd) {
         display: flex;
         flex-direction: column;
         row-gap: 0;
@@ -115,13 +192,15 @@
         }
     }
 
-    &__checkbox {
+    &__checkbox,
+    &__form .wpcf7-checkbox {
         display: flex;
         flex-direction: column;
         row-gap: 1rem;
     }
 
-    &__checkitem {
+    &__checkitem,
+    &__form .wpcf7-checkbox .wpcf7-list-item {
         position: relative;
         cursor: pointer;
 
@@ -171,7 +250,8 @@
             line-height: calc(30 / 18);
         }
 
-        input[type="checkbox"]:checked + label::after {
+        input[type="checkbox"]:checked + label::after,
+        label:has(> input[type="checkbox"]:checked)::after {
             content: "";
             position: absolute;
             top: 50%;
@@ -189,14 +269,16 @@
         }
     }
 
-    &__checktext {
+    &__checktext,
+    &__form .wpcf7-list-item-label {
         @include pc {
             position: relative;
             top: -0.4rem;
         }
     }
 
-    &__contents-02 {
+    &__contents-02,
+    &__form .c-form__input-area > dl:has(> .checkbox-dd) {
         margin-top: 1.4rem;
 
         @include pc {
@@ -204,7 +286,8 @@
         }
     }
 
-    &__contents-03 {
+    &__contents-03,
+    &__form .c-form__input-area > dl:has(.wpcf7-textarea) {
         margin-top: 0.7rem;
 
         @include pc {
@@ -212,7 +295,8 @@
         }
     }
 
-    &__textarea {
+    &__textarea,
+    &__form .c-form__input-area > dl > dd:has(.wpcf7-textarea) {
         width: 100%;
         font-size: 1.5rem;
         line-height: calc(25 / 15);
@@ -247,7 +331,8 @@
         }
     }
 
-    &__button {
+    &__button,
+    &__form .c-form__submit-area {
         margin-top: 5rem;
         margin-inline: auto;
         max-width: 33.5rem;

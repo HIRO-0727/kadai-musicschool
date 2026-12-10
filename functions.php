@@ -74,11 +74,19 @@ function kadai_musicschool_enqueue_assets() {
 }
 add_action('wp_enqueue_scripts', 'kadai_musicschool_enqueue_assets');
 
-// ブログと卒業実績の一覧を公開日の降順で1ページ10件にする。
+// ブログ・卒業実績の一覧は公開日の降順で1ページ10件、検索結果はブログのみにする。
 function kadai_musicschool_set_archive_query($query) {
-  if (!is_admin() && $query->is_main_query() && $query->is_post_type_archive(array('blog', 'result'))) {
+  if (is_admin() || !$query->is_main_query()) {
+    return;
+  }
+
+  if ($query->is_post_type_archive(array('blog', 'result'))) {
     $query->set('posts_per_page', 10);
     $query->set('orderby', array('date' => 'DESC', 'ID' => 'DESC'));
+  }
+
+  if ($query->is_search()) {
+    $query->set('post_type', 'blog');
   }
 }
 add_action('pre_get_posts', 'kadai_musicschool_set_archive_query');

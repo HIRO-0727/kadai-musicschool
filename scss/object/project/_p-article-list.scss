@@ -26,6 +26,15 @@
             width: 26rem;
             flex-shrink: 0;
         }
+
+        img {
+            aspect-ratio: 335 / 200;
+            object-fit: cover;
+
+            @include pc {
+                aspect-ratio: 260 / 184;
+            }
+        }
     }
 
     &__caption {

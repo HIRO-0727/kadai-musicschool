@@ -4,23 +4,18 @@
                     <div class="p-footer__contents">
                         <!-- ナビゲーション設置 -->
                         <nav class="p-footer__nav">
-                            <ul class="p-footer__nav-list">
-                                <li class="p-footer__nav-item">
-                                    <a href="./index.html" class="p-footer__nav-link">ホーム</a>
-                                </li>
-                                <li class="p-footer__nav-item">
-                                    <a href="./plan.html" class="p-footer__nav-link">料金</a>
-                                </li>
-                                <li class="p-footer__nav-item">
-                                    <a href="./blog_list.html" class="p-footer__nav-link">ブログ</a>
-                                </li>
-                                <li class="p-footer__nav-item">
-                                    <a href="./result_list.html" class="p-footer__nav-link">卒業実績</a>
-                                </li>
-                            </ul>
+                            <?php
+                            wp_nav_menu(
+                                array(
+                                    'menu_class'     => 'p-footer__nav-list',
+                                    'theme_location' => 'footer',
+                                    'container'      => false,
+                                )
+                            );
+                            ?>
                         </nav>
                         <div class="p-footer__logo">
-                            <a href="./index.html#">
+                            <a href="<?php echo esc_url(home_url('/')); ?>">
                                 <img src="<?php echo get_template_directory_uri(); ?>/img/01_top/logo_footer.svg" alt="logo">
                             </a>
                         </div>

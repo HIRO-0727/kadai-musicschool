@@ -14,7 +14,7 @@
 
     <?php wp_head(); ?>
 </head>
-<body>
+<body style="display: none;">
     <div id="container" class="l-container--sticky-actions">
         <header class="l-header p-header">
             <div class="l-inner p-header__inner">
@@ -48,20 +48,15 @@
                     <span aria-hidden="true"></span>
                 </button>
                 <nav class="l-header__nav p-header__nav">
-                    <ul>
-                        <li class="p-header__nav-item">
-                            <a href="./plan.html">料金</a>
-                        </li>
-                        <li class="p-header__nav-item">
-                            <a href="./blog_list.html">ブログ</a>
-                        </li>
-                        <li class="p-header__nav-item">
-                            <a href="./result_list.html">卒業実績</a>
-                        </li>
-                        <li class="p-header__nav-item p-header__nav-item--contact">
-                            <a href="./contact.html">お問い合わせ</a>
-                        </li>
-                    </ul>
+                    <?php
+                    wp_nav_menu(
+                        array(
+                            'menu_class'     => 'l-header__nav-ul',
+                            'theme_location' => 'primary',
+                            'container'      => false,
+                        )
+                    );
+                    ?>
                 </nav>
             </div>
         </header>

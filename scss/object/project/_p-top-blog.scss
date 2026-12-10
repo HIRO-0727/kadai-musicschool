@@ -27,6 +27,15 @@
         position: relative;
         width: 100%;
         height: auto;
+
+        img {
+            aspect-ratio: 335 / 200;
+            object-fit: cover;
+
+            @include pc {
+                aspect-ratio: 260 / 200;
+            }
+        }
     }
 
     &__caption {

@@ -45,4 +45,11 @@
             margin-bottom: 15rem;
         }
     }
+
+    &__contents .p-article-list__desc p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+    }
 }

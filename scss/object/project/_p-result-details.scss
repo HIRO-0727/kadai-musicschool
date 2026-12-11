@@ -193,4 +193,17 @@
             width: 10rem;
         }
     }
+
+    @include sp {
+        .p-related-posts__title h3 {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+        }
+
+        .p-related-posts__date {
+            margin-top: 0;
+        }
+    }
 }

@@ -127,3 +127,88 @@ function register_my_menus()
   ));
 }
 add_action('after_setup_theme', 'register_my_menus');
+
+// --------------------------------------------------
+// タイトルとメタディスクリプションの出力
+// --------------------------------------------------
+function kadai_musicschool_get_archive_name() {
+  if (is_category()) {
+    return single_cat_title('', false);
+  }
+
+  if (is_tax()) {
+    return single_term_title('', false);
+  }
+
+  if (is_post_type_archive()) {
+    return post_type_archive_title('', false);
+  }
+
+  return get_the_archive_title();
+}
+
+function kadai_musicschool_document_title($title) {
+  if ($title !== '') {
+    return $title;
+  }
+
+  $site_name = 'きたむらミュージックスクール';
+
+  if (is_front_page()) {
+    return $site_name . ' | 「音楽で生きる」を叶える ミュージックスクール';
+  }
+
+  if (is_archive()) {
+    $page_title = kadai_musicschool_get_archive_name() . '一覧ページ';
+    $paged = (int) get_query_var('paged');
+    if ($paged > 1) {
+      $page_title .= ' ' . $paged . 'ページ目';
+    }
+  } elseif (is_search()) {
+    $page_title = '検索結果';
+  } elseif (is_404()) {
+    $page_title = 'お探しのページはございません';
+  } else {
+    $page_title = get_the_title();
+  }
+
+  return esc_html($page_title . ' | ' . $site_name);
+}
+add_filter('pre_get_document_title', 'kadai_musicschool_document_title');
+
+function kadai_musicschool_meta_description() {
+  $description_prefix = 'きたむらミュージックスクール公式ホームページの';
+
+  if (is_front_page()) {
+    $description = '「音楽で生きる」を叶える ミュージックスクール「きたむらミュージックスクール」の公式ホームページです。';
+  } elseif (is_single()) {
+    $post_id = get_queried_object_id();
+    if (has_excerpt($post_id) || post_password_required($post_id)) {
+      $description = get_the_excerpt($post_id);
+    } else {
+      $content = wp_strip_all_tags(get_the_content(null, false, $post_id));
+      $content = preg_replace('/\s+/u', '', $content);
+      $description = mb_substr($content, 0, 120, 'UTF-8');
+    }
+  } elseif (is_archive()) {
+    $description = $description_prefix . kadai_musicschool_get_archive_name() . '一覧ページです。';
+  } elseif (is_search()) {
+    $description = $description_prefix . '検索結果ページです。';
+  } elseif (is_404()) {
+    $description = $description_prefix . '404ページです。';
+  } else {
+    $description = $description_prefix . get_the_title() . 'ページです。';
+  }
+
+  if ($description !== '') {
+    echo '<meta name="description" content="' . esc_attr($description) . '">' . "\n";
+  }
+}
+add_action('wp_head', 'kadai_musicschool_meta_description', 1);
+
+remove_action('wp_head', 'wp_generator');// WordPressのバージョン
+remove_action('wp_head', 'feed_links', 2);//フィードリンク
+remove_action('wp_head', 'feed_links_extra', 3);// アーカイブページ用フィードへのリンク
+remove_action('wp_head', 'rsd_link');// 外部から編集するためのAPI
+remove_action('wp_head', 'wlwmanifest_link');// エディターのマニフェストファイル
+remove_action('wp_head', 'wp_shortlink_wp_head');// 短縮URLのリンク

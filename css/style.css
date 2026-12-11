@@ -2461,6 +2461,12 @@ img {
     margin-bottom: 15rem;
   }
 }
+.p-blog-list--archive .p-article-list__desc p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
 
 .p-blog-breadcrumb {
   --breadcrumb-gap: 0;
@@ -3897,6 +3903,12 @@ img {
     margin-bottom: 15rem;
   }
 }
+.p-search__contents .p-article-list__desc p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
 
 .p-results-list {
   padding-top: 4.6rem;
@@ -4166,6 +4178,17 @@ img {
 @media (min-width: 768px) {
   .p-result-detail__related-label {
     width: 10rem;
+  }
+}
+@media (max-width: 767px) {
+  .p-result-detail .p-related-posts__title h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .p-result-detail .p-related-posts__date {
+    margin-top: 0;
   }
 }
 

@@ -24,4 +24,11 @@
             margin-bottom: 15rem;
         }
     }
+
+    &--archive .p-article-list__desc p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+    }
 }

@@ -423,10 +423,7 @@
                                 </div>
 
                                 <div class="p-top-blog__textarea">
-                                    <div class="p-top-blog__title">
-                                        <h3 class="pc"><?php echo esc_html(wp_trim_words(get_the_title(), 20, '...')); ?></h3>
-                                        <h3 class="sp"><?php echo esc_html(wp_trim_words(get_the_title(), 35, '...')); ?></h3>
-                                    </div>
+                                    <h3 class="p-top-blog__title"><?php echo esc_html(get_the_title()); ?></h3>
                                     <div class="p-top-blog__date">
                                         <time datetime="<?php the_time('Y-m-d'); ?>"><?php the_time('Y.m.d'); ?></time>
                                     </div>

@@ -45,7 +45,12 @@
                 <?php while ($recommend_query->have_posts()) : $recommend_query->the_post(); ?>
                     <a href="<?php echo esc_url(get_permalink()); ?>" class="p-blog-sidebar__recommend-item">
                         <div class="p-blog-sidebar__recommend-image">
-                            <?php the_post_thumbnail('medium', array('alt' => '', 'sizes' => '(min-width: 768px) 95px, 160px')); ?>
+                            <?php $thumbnail = get_the_post_thumbnail(get_the_ID(), 'medium', array('alt' => '', 'sizes' => '(min-width: 768px) 95px, 160px')); ?>
+                            <?php if ($thumbnail) : ?>
+                                <?php echo $thumbnail; ?>
+                            <?php else : ?>
+                                <img src="<?php echo esc_url(get_template_directory_uri() . '/img/00_common/no-image.png'); ?>" alt="">
+                            <?php endif; ?>
                         </div>
                         <div class="p-blog-sidebar__recommend-desc">
                             <p><?php echo esc_html(wp_trim_words(get_the_title(), 15, '...')); ?></p>

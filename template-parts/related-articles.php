@@ -39,9 +39,7 @@ if (!$related_query->have_posts()) {
 }
 
 $is_result = $post_type === 'result';
-$fallback_image = get_template_directory_uri() . ($is_result
-    ? '/img/09_result_details/result_detail_eyecatch'
-    : '/img/04_b_detail/bd-kanren');
+$theme_uri = get_template_directory_uri();
 ?>
 <div class="p-related-posts">
     <div class="c-title-banner c-title-banner--related">
@@ -60,11 +58,13 @@ $fallback_image = get_template_directory_uri() . ($is_result
                 <div class="p-related-posts__image <?php echo $is_result ? 'p-result-detail__related-image' : 'p-blog-detail__related-image'; ?>">
                     <?php if ($thumbnail) : ?>
                         <?php echo $thumbnail; ?>
-                    <?php else : ?>
+                    <?php elseif ($is_result) : ?>
                         <picture>
-                            <source media="(min-width: 768px)" srcset="<?php echo esc_url($fallback_image . '-pc.jpg'); ?>">
-                            <img src="<?php echo esc_url($fallback_image . '-sp.jpg'); ?>" alt="">
+                            <source media="(min-width: 768px)" srcset="<?php echo esc_url($theme_uri . '/img/09_result_details/result_detail_eyecatch-pc.jpg'); ?>">
+                            <img src="<?php echo esc_url($theme_uri . '/img/09_result_details/result_detail_eyecatch-sp.jpg'); ?>" alt="">
                         </picture>
+                    <?php else : ?>
+                        <img src="<?php echo esc_url($theme_uri . '/img/00_common/no-image.png'); ?>" alt="">
                     <?php endif; ?>
                     <?php if (!empty($related_terms) && !is_wp_error($related_terms)) : ?>
                         <div class="p-related-posts__label<?php echo $is_result ? ' p-result-detail__related-label' : ''; ?> c-label">

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="<?php echo get_template_directory_uri(); ?>/img/01_top/logo_pc.svg" type="image/svg+xml">
+    <!-- <link rel="icon" href="<?php echo get_template_directory_uri(); ?>/img/01_top/logo_pc.svg" type="image/svg+xml"> -->
     <meta name="robots" content="noindex">
 
     <!-- Google Fontsへの事前接続 -->

@@ -1,7 +1,7 @@
 <?php get_header(); ?>
         <main class="l-main">
             <!-- パンくずリスト -->
-            <?php get_template_part('template-parts/breadcrumbs', null, array('class' => 'c-breadcrumb--ultra-tall p-result-breadcrumb')); ?>
+            <?php get_template_part('template-parts/breadcrumbs', null, array('class' => 'p-result-breadcrumb')); ?>
             <div class="l-inner">
                 <div class="p-result-detail">
                     <?php

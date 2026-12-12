@@ -2,44 +2,6 @@
 
 .p-blog-breadcrumb {
     --breadcrumb-gap: 0;
-    height: auto;
-    min-height: 5.9rem;
-
-    @include pc {
-        min-height: 5rem;
-    }
-
-    .c-breadcrumb__inner {
-        height: auto;
-        min-height: inherit;
-    }
-
-    .c-breadcrumb__list--navxt {
-        flex-wrap: wrap;
-        width: 100%;
-        height: auto;
-    }
-
-    .c-breadcrumb__list--navxt > [property='itemListElement'] {
-        display: block;
-        height: auto;
-        max-width: 100%;
-
-        @include pc {
-            display: flex;
-            min-height: 5rem;
-        }
-    }
-
-    .c-breadcrumb__list--navxt a {
-        display: inline;
-        height: auto;
-
-        @include pc {
-            display: flex;
-            align-self: stretch;
-        }
-    }
 
     .c-breadcrumb__separator {
         margin-inline: 1.8rem 2rem;
@@ -58,16 +20,6 @@
 
         @include pc {
             margin-inline-end: 2.1rem;
-        }
-    }
-
-    @include sp {
-        .c-breadcrumb__list--navxt > :last-child {
-            flex-basis: 100%;
-        }
-
-        .c-breadcrumb__list--navxt > .c-breadcrumb__separator:nth-last-child(2) {
-            margin-inline-end: 0;
         }
     }
 }

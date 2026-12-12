@@ -67,6 +67,11 @@
         }
     }
 
+    &.wp-pagenavi > .extend {
+        // ピリオドは文字の下寄りに描かれるため、見た目の中心を上に補正する。
+        padding-block-end: 0.5em;
+    }
+
     &--large {
         column-gap: 1rem;
 

@@ -23,7 +23,7 @@ if ($breadcrumbs->has_bookmark('current') && $breadcrumbs->seek('current')) {
 ?>
 <nav class="<?php echo esc_attr($class); ?>" aria-label="パンくずリスト">
     <div class="l-inner c-breadcrumb__inner">
-        <div class="c-breadcrumb__list c-breadcrumb__list--navxt" vocab="https://schema.org/" typeof="BreadcrumbList">
+        <div class="c-breadcrumb__list c-breadcrumb__list--navxt" tabindex="0" vocab="https://schema.org/" typeof="BreadcrumbList">
             <?php echo $breadcrumbs->get_updated_html(); ?>
         </div>
     </div>

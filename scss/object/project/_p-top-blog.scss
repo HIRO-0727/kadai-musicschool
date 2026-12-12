@@ -63,6 +63,10 @@
         font-size: 2rem;
         line-height: calc(30 / 20);
         font-weight: 700;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
 
         @include pc {
             line-height: calc(25 / 20);

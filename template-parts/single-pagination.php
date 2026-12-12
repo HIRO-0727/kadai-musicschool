@@ -7,6 +7,9 @@ if (!$previous_post && !$next_post) {
 }
 
 $is_result = is_singular('result');
+$fallback_image = get_template_directory_uri() . ($is_result
+    ? '/img/04_b_detail/bd-kiji-pc.jpg'
+    : '/img/00_common/no-image.png');
 ?>
 <nav class="p-post-navigation<?php echo $is_result ? ' p-result-detail__navigation' : ''; ?>" aria-label="前後の記事">
     <?php foreach (array('prev' => $previous_post, 'next' => $next_post) as $direction => $adjacent_post) : ?>
@@ -27,7 +30,7 @@ $is_result = is_singular('result');
                     <?php if ($thumbnail) : ?>
                         <?php echo $thumbnail; ?>
                     <?php else : ?>
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/04_b_detail/bd-kiji-pc.jpg'); ?>" alt="">
+                        <img src="<?php echo esc_url($fallback_image); ?>" alt="">
                     <?php endif; ?>
                 </div>
                 <div class="p-post-navigation__title<?php echo $is_result ? ' p-result-detail__navigation-title' : ''; ?>">

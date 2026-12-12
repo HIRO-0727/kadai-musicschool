@@ -1479,11 +1479,33 @@ img {
 }
 
 .p-top-voice__slide-title {
+  min-height: 1lh;
   font-size: 2.2rem;
   font-weight: 700;
   line-height: 1.5;
   color: #fff;
   text-align: center;
+}
+.p-top-voice__slide-title h3 {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 1em;
+  white-space: nowrap;
+}
+
+.p-top-voice__slide-job {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p-top-voice__slide-name {
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
 }
 
 .p-top-voice__slide-desc {
@@ -2467,6 +2489,11 @@ img {
   -webkit-line-clamp: 3;
   overflow: hidden;
 }
+@media (max-width: 767px) {
+  .p-blog-list--category .p-article-list__desc p {
+    -webkit-line-clamp: 5;
+  }
+}
 
 .p-blog-breadcrumb {
   --breadcrumb-gap: 0;
@@ -2842,6 +2869,17 @@ img {
   .p-related-posts__title {
     font-size: 2rem;
     line-height: 1.25;
+  }
+}
+.p-related-posts__title h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .p-related-posts__title h3 {
+    -webkit-line-clamp: 3;
   }
 }
 .p-related-posts__date {
@@ -4058,12 +4096,7 @@ img {
 }
 @media (min-width: 768px) {
   .p-result-detail__main {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    -webkit-column-gap: 4rem;
-       -moz-column-gap: 4rem;
-            column-gap: 4rem;
+    display: flow-root;
     margin-top: 5.7rem;
   }
 }
@@ -4076,7 +4109,8 @@ img {
 }
 @media (min-width: 768px) {
   .p-result-detail__table {
-    margin-top: 0;
+    float: left;
+    margin-right: 4rem;
     grid-template-columns: 14rem 26rem;
     width: 40rem;
   }
@@ -4099,6 +4133,15 @@ img {
 @media (min-width: 768px) {
   .p-result-detail__category, .p-result-detail__breakdown {
     padding-left: 2rem;
+  }
+}
+.p-result-detail__breakdown {
+  padding-right: 1rem;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  .p-result-detail__breakdown {
+    padding-right: 2rem;
   }
 }
 .p-result-detail__category--2 {
@@ -4181,12 +4224,6 @@ img {
   }
 }
 @media (max-width: 767px) {
-  .p-result-detail .p-related-posts__title h3 {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-  }
   .p-result-detail .p-related-posts__date {
     margin-top: 0;
   }

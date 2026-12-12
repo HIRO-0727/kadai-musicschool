@@ -86,11 +86,29 @@
 }
 
 .p-top-voice__slide-title {
+    min-height: 1lh;
     font-size: 2.2rem;
     font-weight: 700;
     line-height: calc(33 / 22);
     color: #fff;
     text-align: center;
+
+    h3 {
+        display: flex;
+        justify-content: center;
+        gap: 1em;
+        white-space: nowrap;
+    }
+}
+
+.p-top-voice__slide-job {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.p-top-voice__slide-name {
+    flex-shrink: 0;
 }
 
 .p-top-voice__slide-desc {

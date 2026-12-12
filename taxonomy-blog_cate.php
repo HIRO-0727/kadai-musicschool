@@ -16,7 +16,7 @@
             <?php get_template_part('template-parts/breadcrumbs'); ?>
 
             <!-- ブログ一覧セクション -->
-            <section class="p-blog-list">
+            <section class="p-blog-list p-blog-list--archive p-blog-list--category">
                 <div class="l-inner">
                     <div class="c-section-title">
                         <?php

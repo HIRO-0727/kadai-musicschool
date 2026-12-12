@@ -162,6 +162,8 @@
                                 ));
                                 if ($voice_query->have_posts()) :
                                     while ($voice_query->have_posts()) : $voice_query->the_post();
+                                        $voice_job = trim((string) get_field('job'));
+                                        $voice_name = trim((string) get_field('name'));
                                 ?>
                                     <a href="<?php the_permalink(); ?>" class="p-top-voice__slide swiper-slide">
                                         <div class="p-top-voice__slide-image">
@@ -173,7 +175,16 @@
                                         </div>
                                         <div class="p-top-voice__slide-text">
                                             <div class="p-top-voice__slide-title">
-                                                <h3><?php the_field('job'); ?>&emsp;<?php the_field('name'); ?>さん</h3>
+                                                <?php if ($voice_job !== '' || $voice_name !== '') : ?>
+                                                    <h3>
+                                                        <?php if ($voice_job !== '') : ?>
+                                                            <span class="p-top-voice__slide-job"><?php echo esc_html($voice_job); ?></span>
+                                                        <?php endif; ?>
+                                                        <?php if ($voice_name !== '') : ?>
+                                                            <span class="p-top-voice__slide-name"><?php echo esc_html($voice_name); ?>さん</span>
+                                                        <?php endif; ?>
+                                                    </h3>
+                                                <?php endif; ?>
                                             </div>
                                             <div class="p-top-voice__slide-desc">
                                                 <p><?php echo esc_html(wp_trim_words(get_the_content(), 42, '...')); ?></p>

@@ -31,4 +31,10 @@
         -webkit-line-clamp: 3;
         overflow: hidden;
     }
+
+    @include sp {
+        &--category .p-article-list__desc p {
+            -webkit-line-clamp: 5;
+        }
+    }
 }

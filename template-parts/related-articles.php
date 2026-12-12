@@ -74,7 +74,7 @@ $fallback_image = get_template_directory_uri() . ($is_result
                 </div>
                 <div class="p-related-posts__text">
                     <div class="p-related-posts__title<?php echo $is_result ? '' : ' p-blog-detail__related-title'; ?>">
-                        <h3><?php echo esc_html(wp_trim_words(get_the_title(), 32, '...')); ?></h3>
+                        <h3><?php echo esc_html(wp_strip_all_tags(get_the_title())); ?></h3>
                     </div>
                     <div class="p-related-posts__date">
                         <time datetime="<?php the_time('Y-m-d'); ?>"><?php the_time('Y.m.d'); ?></time>

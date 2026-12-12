@@ -60,6 +60,17 @@
             font-size: 2rem;
             line-height: calc(25 / 20);
         }
+
+        h3 {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+
+            @include pc {
+                -webkit-line-clamp: 3;
+            }
+        }
     }
 
     &__date {

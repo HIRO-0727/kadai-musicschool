@@ -2,65 +2,72 @@
 
 .p-blog-breadcrumb {
     --breadcrumb-gap: 0;
+    height: auto;
+    min-height: 5.9rem;
 
-    .c-breadcrumb__list {
-        display: grid;
-        grid-template-columns: repeat(3, max-content);
-        gap: 0;
-        height: auto;
-
-        @include pc {
-            display: flex;
-            height: 100%;
-        }
+    @include pc {
+        min-height: 5rem;
     }
 
-    .c-breadcrumb__item {
+    .c-breadcrumb__inner {
+        height: auto;
+        min-height: inherit;
+    }
+
+    .c-breadcrumb__list--navxt {
+        flex-wrap: wrap;
+        width: 100%;
+        height: auto;
+    }
+
+    .c-breadcrumb__list--navxt > [property='itemListElement'] {
         display: block;
         height: auto;
+        max-width: 100%;
 
         @include pc {
             display: flex;
-            height: 100%;
+            min-height: 5rem;
         }
     }
 
-    .c-breadcrumb__link {
+    .c-breadcrumb__list--navxt a {
         display: inline;
         height: auto;
-        padding: 0;
 
         @include pc {
             display: flex;
-            height: 100%;
-            padding-top: 0.3rem;
+            align-self: stretch;
         }
     }
 
     .c-breadcrumb__separator {
-        margin-inline: var(--breadcrumb-separator-before) var(--breadcrumb-separator-after);
+        margin-inline: 1.8rem 2rem;
     }
-}
 
-.p-blog-breadcrumb__home {
-    --breadcrumb-separator-before: 1.7rem;
-    --breadcrumb-separator-after: 1.9rem;
-}
+    [property='itemListElement']:has(> .home) + .c-breadcrumb__separator {
+        margin-inline: 1.7rem 2rem;
 
-.p-blog-breadcrumb__blog {
-    --breadcrumb-separator-before: 1.8rem;
-    --breadcrumb-separator-after: 2.1rem;
-}
-
-.p-blog-breadcrumb__category {
-    --breadcrumb-separator-before: 1.8rem;
-    --breadcrumb-separator-after: 0;
-
-    @include pc {
-        --breadcrumb-separator-after: 2rem;
+        @include pc {
+            margin-inline-end: 1.9rem;
+        }
     }
-}
 
-.p-blog-breadcrumb__article {
-    grid-column: 1 / -1;
+    [property='itemListElement']:has(> .post-blog-archive) + .c-breadcrumb__separator {
+        margin-inline-end: 2.2rem;
+
+        @include pc {
+            margin-inline-end: 2.1rem;
+        }
+    }
+
+    @include sp {
+        .c-breadcrumb__list--navxt > :last-child {
+            flex-basis: 100%;
+        }
+
+        .c-breadcrumb__list--navxt > .c-breadcrumb__separator:nth-last-child(2) {
+            margin-inline-end: 0;
+        }
+    }
 }

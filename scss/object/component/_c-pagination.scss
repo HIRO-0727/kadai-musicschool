@@ -9,7 +9,8 @@
         column-gap: 1rem;
     }
 
-    &__number {
+    &__number,
+    &.wp-pagenavi > :is(a, .current, .extend) {
         width: 4.4rem;
         height: 4.4rem;
         border: 1px solid #000;
@@ -27,10 +28,10 @@
             font-size: 1.8rem;
             line-height: calc(30 / 18);
 
-            &:not(.c-pagination__number--ellipsis) {
+            &:not(.c-pagination__number--ellipsis, .extend) {
                 transition: color 0.4s, background-color 0.4s;
 
-                &:not(.c-pagination__number--current) {
+                &:not(.c-pagination__number--current, .current) {
                     cursor: pointer;
                     background-color: #fff;
 
@@ -41,20 +42,28 @@
                 }
             }
         }
+    }
 
-        &--current {
-            cursor: default;
-            color: #fff;
-            background: #000;
-        }
+    &.wp-pagenavi > :is(a, .current, .extend) {
+        // プラグイン標準CSSの余白に代えて、共通のcolumn-gapを使う。
+        margin: 0;
+        padding: 0;
+    }
 
-        &--ellipsis {
-            width: 3rem;
-            border: 1px transparent;
+    &__number--current,
+    &.wp-pagenavi > .current {
+        cursor: default;
+        color: #fff;
+        background: #000;
+    }
 
-            @include pc {
-                width: 3.8rem;
-            }
+    &__number--ellipsis,
+    &.wp-pagenavi > .extend {
+        width: 3rem;
+        border: 1px transparent;
+
+        @include pc {
+            width: 3.8rem;
         }
     }
 

@@ -15,7 +15,15 @@
         position: relative;
         width: 100%;
         height: auto;
-        
+
+        img {
+            aspect-ratio: 335 / 236;
+            object-fit: cover;
+
+            @include pc {
+                aspect-ratio: 880 / 400;
+            }
+        }
     }
 
     &__caption {
@@ -57,8 +65,7 @@
         margin-top: 2.1rem;
         
         @include pc {
-            display: flex;
-            column-gap: 4rem;
+            display: flow-root;
             margin-top: 5.7rem;
         }
     }
@@ -73,7 +80,8 @@
         border-left: 1px solid #707070;
 
         @include pc {
-            margin-top: 0;
+            float: left;
+            margin-right: 4rem;
             grid-template-columns: 14rem 26rem;
             width: 40rem;
         }
@@ -96,6 +104,15 @@
 
         @include pc {
             padding-left: 2rem;
+        }
+    }
+
+    &__breakdown {
+        padding-right: 1rem;
+        overflow-wrap: anywhere;
+
+        @include pc {
+            padding-right: 2rem;
         }
     }
 
@@ -183,6 +200,12 @@
     &__related-label {
         @include pc {
             width: 10rem;
+        }
+    }
+
+    @include sp {
+        .p-related-posts__date {
+            margin-top: 0;
         }
     }
 }

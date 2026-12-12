@@ -1,6 +1,8 @@
 "use strict";
 
 $(function() {
+    $('body').show();
+
     // ハンバーガーメニュー
     const $button = $('.p-header__hamburger');
     const $nav = $('.p-header__nav');

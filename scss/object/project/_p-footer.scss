@@ -17,14 +17,16 @@
     }
 }
 
-.p-footer__nav-item {
+.p-footer__nav-item,
+.p-footer__nav-list > .menu-item {
     font-size: 1.7rem;
     line-height: calc(33 / 17);
     font-weight: 700;
     color: #fff;
 }
 
-.p-footer__nav-link {
+.p-footer__nav-link,
+.p-footer__nav-list > .menu-item > a {
     @include pc {
         transition: opacity 0.4s;
 
